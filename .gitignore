@@ -1,0 +1,4 @@
+__pycache__/ 
+*.pyc 
+pract/
+db_queries_for_practice.py

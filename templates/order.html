@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Place Order</title>
+</head>
+
+<body>
+
+<h2>Create Order</h2>
+
+<input id="customer" placeholder="Customer Name"><br><br>
+<input id="product_id" placeholder="Product ID"><br><br>
+<input id="qty" placeholder="Quantity"><br><br>
+
+<button onclick="placeOrder()">Place Order</button>
+
+<script>
+function placeOrder() {
+    let data = {
+        order: {
+            order_id: Date.now(),
+            customer_name: document.getElementById("customer").value,
+            total_price: 0,
+            time: new Date().toISOString()
+        },
+        items: [
+            {
+                product_id: document.getElementById("product_id").value,
+                quantity: document.getElementById("qty").value,
+                total_price: 100
+            }
+        ]
+    };
+
+    fetch("/place_order", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(res => alert(res.status));
+}
+</script>
+
+</body>
+</html>
